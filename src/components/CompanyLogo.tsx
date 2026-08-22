@@ -3,11 +3,12 @@ import { cn } from "@/lib/utils";
 
 interface CompanyLogoProps {
   name: string;
-  websiteUrl?: string;
-  logoUrl?: string;
+  websiteUrl?: string | undefined;
+  logoUrl?: string | undefined;
   size?: number;
   className?: string;
 }
+
 
 function domainFrom(url?: string) {
   if (!url) return "";
