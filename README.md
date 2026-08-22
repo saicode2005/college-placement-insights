@@ -1,29 +1,42 @@
-# Welcome to your Lovable project
+# SVCE Placement Intelligence Hub
 
-This project was built with [Lovable](https://lovable.dev).
+Sri Venkateswara College of Engineering (SVCE) — Companies Research & Placement
+Analytics Portal.
 
-## Build with Lovable
+## Phase 1 (current): UI only
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- All data comes from a single hardcoded seed file: `src/data/seedCompanies.ts`
+  (Accenture reference record) plus `src/data/skillTopics.ts` for the 10-level
+  roadmaps. No database, no Cloud/Supabase, no migrations, no edge functions.
+- The portal is **fully public** — there is no login, no auth context, no
+  protected routes. Every route is reachable directly.
+- No college logo asset anywhere; the hero is text-only.
+- CTC, stipend and selection-ratio data are never displayed.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Stack note
 
-## Development
+This project runs on TanStack Start (TanStack Router + Tailwind v4), which is
+fixed for this workspace. The required route paths are implemented exactly:
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+| Path                     | Behaviour                              |
+| ------------------------ | -------------------------------------- |
+| `/`                      | Company grid (Index)                   |
+| `/company`               | Redirects to `/company/intelligence`   |
+| `/company/intelligence`  | 22-section company intelligence        |
+| `/company/skills`        | Skill intelligence + roadmaps          |
+| anything else            | NotFound (invalid URLs only)           |
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Selection is persisted to `localStorage` under `selected-company` and rehydrated
+from `SEED_COMPANIES` on startup, so both company pages survive a refresh.
 
-## Built with
+## Environment
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- `VITE_LOGO_DEV_PUBLISHABLE_KEY` (optional). Missing key → seed `logo_url` →
+  initial-letter fallback.
+
+## Phase 2 (later)
+
+The normalizers in `src/lib/companyData.ts` (`normalizeCompanySummary`,
+`normalizeCompanyProfile`, `normalizeDashboardSkills`) already accept the raw
+`short_json` / `full_json` / `skill_levels` shapes, so swapping the seed for
+database rows is a one-file change.
