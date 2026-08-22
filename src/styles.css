@@ -157,6 +157,27 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+
+  --navy: 222 47% 11%;
+  --navy-light: 217 33% 17%;
+  --super-dream: 263 70% 65%;
+  --dream: 221 83% 60%;
+  --standard: 142 72% 40%;
+  --regular: 32 95% 52%;
+  --expert: 0 72% 58%;
+  --advanced: 21 90% 55%;
+  --pro: 221 83% 60%;
+  --beginner: 142 72% 40%;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--dream) / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px hsl(var(--dream) / 0);
+  }
 }
 
 @layer base {
@@ -167,5 +188,16 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
   }
 }
+
