@@ -46,10 +46,10 @@ export const Route = createFileRoute("/")({
 });
 
 const CATEGORY_STYLES: Record<string, { color: string; bg: string }> = {
-  "Super Dream": { color: "#7c3aed", bg: "#7c3aed14" },
-  Dream: { color: "#2563eb", bg: "#2563eb14" },
-  Standard: { color: "#16a34a", bg: "#16a34a14" },
-  Regular: { color: "#d97706", bg: "#d9770614" },
+  "Super Dream": { color: "#E9C46A", bg: "#E9C46A1f" },
+  Dream: { color: "#8AB4F8", bg: "#8AB4F81f" },
+  Standard: { color: "#4ADE80", bg: "#4ADE801f" },
+  Regular: { color: "#F0A93B", bg: "#F0A93B1f" },
 };
 
 const FILTERS = ["All", "Super Dream", "Dream", "Standard", "Regular"] as const;
@@ -78,7 +78,7 @@ const CompanyCard = memo(function CompanyCard({
     <button
       type="button"
       onClick={() => onSelect(company)}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-left shadow-card card-sheen transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span
         aria-hidden
@@ -118,7 +118,7 @@ const CompanyCard = memo(function CompanyCard({
         <p
           className={cn(
             "flex items-center gap-2 font-medium",
-            negative ? "text-destructive" : "text-[#16a34a]",
+            negative ? "text-destructive" : "text-[#4ADE80]",
           )}
         >
           <Trend className="h-3.5 w-3.5 shrink-0" />
@@ -195,12 +195,12 @@ function Index() {
         <div aria-hidden className="pointer-events-none absolute inset-0 grid-fade" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1 text-[11px] font-semibold tracking-widest text-muted-foreground backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#2563eb] animate-glow" />
+            <span className="h-1.5 w-1.5 rounded-full bg-gold animate-glow" />
             {COLLEGE_SHORT} · INTELLIGENCE PLATFORM
           </span>
           <h1 className="mt-5 max-w-3xl font-heading text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
             {COLLEGE_NAME}{" "}
-            <span className="bg-gradient-to-r from-[#2563eb] to-[#7c3aed] bg-clip-text text-transparent">
+            <span className="text-gradient-gold">
               Companies Research &amp; Placement Analytics
             </span>{" "}
             Portal
@@ -217,7 +217,7 @@ function Index() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search companies, industries or locations"
               aria-label="Search companies"
-              className="h-12 w-full rounded-xl border border-border bg-card/90 pl-11 pr-10 text-sm shadow-card outline-none backdrop-blur transition focus:border-[#2563eb] focus:ring-4 focus:ring-[#2563eb]/15"
+              className="h-12 w-full rounded-xl border border-border bg-card/90 pl-11 pr-10 text-sm shadow-card outline-none backdrop-blur transition focus:border-gold/70 focus:ring-4 focus:ring-gold/20"
             />
             {query && (
               <button
@@ -262,16 +262,16 @@ function Index() {
                 type="button"
                 onClick={() => setFilter(f)}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
+                  "glow-btn rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
                   active
-                    ? "border-transparent shadow-card"
-                    : "border-border bg-card text-muted-foreground hover:-translate-y-0.5 hover:shadow-card",
+                    ? "border-transparent shadow-glow"
+                    : "border-border bg-card text-muted-foreground hover:-translate-y-0.5 hover:border-gold/40",
                 )}
                 style={
                   active
                     ? {
-                        color: "#ffffff",
-                        backgroundColor: style ? style.color : "#0f172a",
+                        color: "#0b1020",
+                        backgroundColor: style ? style.color : "#E9C46A",
                       }
                     : style
                       ? { color: style.color }
@@ -301,7 +301,7 @@ function Index() {
               Try a different search term or category.
             </p>
             <Button
-              className="mt-4"
+              className="mt-4 glow-btn bg-gradient-gold text-[#0b1020] hover:opacity-95"
               onClick={() => {
                 setQuery("");
                 setFilter("All");

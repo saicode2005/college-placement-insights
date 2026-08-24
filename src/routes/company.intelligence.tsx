@@ -49,7 +49,7 @@ function renderValue(field: IntelligenceField) {
         href={value}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-1 text-[#2563eb] underline-offset-2 hover:underline"
+        className="inline-flex items-center gap-1 text-gold underline-offset-2 hover:underline"
       >
         Watch video <ExternalLink className="h-3.5 w-3.5" />
       </a>
@@ -61,7 +61,7 @@ function renderValue(field: IntelligenceField) {
         href={value}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-1 break-all text-[#2563eb] underline-offset-2 hover:underline"
+        className="inline-flex items-center gap-1 break-all text-gold underline-offset-2 hover:underline"
       >
         {value.replace(/^https?:\/\//, "")}
         <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -70,7 +70,7 @@ function renderValue(field: IntelligenceField) {
   }
   if (/rating$/.test(key) && /\d/.test(value)) {
     return (
-      <span className="inline-flex rounded-full bg-[#eab30820] px-2 py-0.5 text-xs font-semibold text-[#a16207]">
+      <span className="inline-flex rounded-full bg-gold/15 px-2 py-0.5 text-xs font-semibold text-gold">
         ★ {value}
       </span>
     );
@@ -134,10 +134,10 @@ const SectionCard = memo(function SectionCard({
     <section
       ref={innerRef}
       id={section.id}
-      className="scroll-mt-32 rounded-xl border border-border bg-card p-4 sm:p-5"
+      className="scroll-mt-32 rounded-xl border border-border bg-card p-4 shadow-card transition-colors duration-300 hover:border-gold/30 sm:p-5"
     >
       <div className="flex items-center gap-2.5 border-b border-border pb-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563eb]">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold/10 text-gold">
           <Icon className="h-4 w-4" />
         </span>
         <h2 className="font-heading text-base font-semibold">{section.title}</h2>
@@ -211,7 +211,7 @@ function CompanyIntelligence() {
             <h1 className="truncate font-heading text-sm font-semibold sm:text-base">
               {profile.name}
             </h1>
-            <span className="inline-flex rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-medium text-[#2563eb]">
+            <span className="inline-flex rounded-full bg-gold/10 px-2 py-0.5 text-[11px] font-medium text-gold">
               {profile["category"] || "Industry"}
             </span>
           </div>
@@ -221,7 +221,7 @@ function CompanyIntelligence() {
                 href={profile["website_url"]}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-secondary"
+                className="inline-flex items-center gap-1.5 glow-btn rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:border-gold/50 hover:text-gold"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Website</span>
@@ -232,7 +232,7 @@ function CompanyIntelligence() {
                 href={profile["linkedin_url"]}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-secondary"
+                className="inline-flex items-center gap-1.5 glow-btn rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:border-gold/50 hover:text-gold"
               >
                 <Linkedin className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">LinkedIn</span>
@@ -251,9 +251,9 @@ function CompanyIntelligence() {
               type="button"
               onClick={() => scrollToSection(idx)}
               className={cn(
-                "shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition",
+                "shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200",
                 idx === active
-                  ? "bg-[#EFF6FF] text-[#2563eb]"
+                  ? "bg-gold/15 text-gold shadow-glow"
                   : "text-muted-foreground hover:bg-secondary",
               )}
             >
