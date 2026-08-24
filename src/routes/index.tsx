@@ -66,9 +66,11 @@ function Value({ text }: { text: string }) {
 const CompanyCard = memo(function CompanyCard({
   company,
   onSelect,
+  index = 0,
 }: {
   company: CompanySummary;
   onSelect: (company: CompanySummary) => void;
+  index?: number;
 }) {
   const style = CATEGORY_STYLES[company.companyType] ?? CATEGORY_STYLES["Regular"]!;
   const negative = company.yoyGrowthRate.trim().startsWith("-");
@@ -78,7 +80,8 @@ const CompanyCard = memo(function CompanyCard({
     <button
       type="button"
       onClick={() => onSelect(company)}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-left shadow-card card-sheen transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      style={{ animationDelay: `${Math.min(index, 11) * 55}ms` }}
+      className="animate-rise group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-left shadow-card card-sheen transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span
         aria-hidden
@@ -312,10 +315,11 @@ function Index() {
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {filtered.map((company) => (
+            {filtered.map((company, i) => (
               <CompanyCard
                 key={company.companyId}
                 company={company}
+                index={i}
                 onSelect={handleSelect}
               />
             ))}
