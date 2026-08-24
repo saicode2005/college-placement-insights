@@ -27,17 +27,17 @@ export const Route = createFileRoute("/company/skills")({
 });
 
 const BLOOM: Record<BloomLevel, { label: string; color: string }> = {
-  CU: { label: "Understand", color: "#3b82f6" },
-  AP: { label: "Apply", color: "#22c55e" },
-  AS: { label: "Analyse", color: "#eab308" },
-  EV: { label: "Evaluate", color: "#ef4444" },
-  CR: { label: "Create", color: "#a855f7" },
+  CU: { label: "Understand", color: "#8AB4F8" },
+  AP: { label: "Apply", color: "#4ADE80" },
+  AS: { label: "Analyse", color: "#E9C46A" },
+  EV: { label: "Evaluate", color: "#F87171" },
+  CR: { label: "Create", color: "#C084FC" },
 };
 
 const CRITICALITY: Record<string, { color: string; note: string }> = {
-  Critical: { color: "#ef4444", note: "Must-clear skill — heavily assessed" },
-  Important: { color: "#d97706", note: "Frequently assessed, strong differentiator" },
-  Baseline: { color: "#16a34a", note: "Foundational awareness expected" },
+  Critical: { color: "#F87171", note: "Must-clear skill — heavily assessed" },
+  Important: { color: "#F0A93B", note: "Frequently assessed, strong differentiator" },
+  Baseline: { color: "#4ADE80", note: "Foundational awareness expected" },
 };
 
 function SkillIntelligence() {
