@@ -78,48 +78,59 @@ const CompanyCard = memo(function CompanyCard({
     <button
       type="button"
       onClick={() => onSelect(company)}
-      className="group relative flex h-full flex-col rounded-xl border border-border bg-card p-4 text-left transition-shadow hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-1 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ backgroundColor: style.color }}
+      />
       <div className="flex items-start justify-between gap-3">
         <CompanyLogo
           name={company.name}
           websiteUrl={company.websiteUrl}
           logoUrl={company.logoUrl}
+          size={48}
+          className="rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105"
         />
         <span
-          className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
+          className="rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide"
           style={{ color: style.color, backgroundColor: style.bg }}
         >
           {company.companyType}
         </span>
       </div>
 
-      <h3 className="mt-3 font-heading text-base font-semibold leading-tight text-foreground">
+      <h3 className="mt-4 font-heading text-base font-semibold leading-tight text-foreground">
         {company.name}
       </h3>
       <p className="text-xs text-muted-foreground">{company.shortName}</p>
 
-      <div className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-        <p className="flex items-center gap-1.5">
-          <MapPin className="h-3.5 w-3.5 shrink-0" />
+      <div className="mt-4 space-y-2 border-t border-border/70 pt-3 text-xs text-muted-foreground">
+        <p className="flex items-center gap-2">
+          <MapPin className="h-3.5 w-3.5 shrink-0 opacity-70" />
           <Value text={company.headquarters} />
         </p>
-        <p className="flex items-center gap-1.5">
-          <Users className="h-3.5 w-3.5 shrink-0" />
+        <p className="flex items-center gap-2">
+          <Users className="h-3.5 w-3.5 shrink-0 opacity-70" />
           <Value text={company.employeeSize} />
         </p>
         <p
           className={cn(
-            "flex items-center gap-1.5",
+            "flex items-center gap-2 font-medium",
             negative ? "text-destructive" : "text-[#16a34a]",
           )}
         >
           <Trend className="h-3.5 w-3.5 shrink-0" />
           <Value text={company.yoyGrowthRate} />
+          <span className="font-normal text-muted-foreground">YoY growth</span>
         </p>
       </div>
 
-      <ArrowRight className="mt-4 ml-auto h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+      <div className="mt-4 flex items-center justify-between text-xs font-semibold text-muted-foreground transition-colors group-hover:text-foreground">
+        <span>View intelligence</span>
+        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+      </div>
     </button>
   );
 });
